@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="SnowflakeVector.App/SnowflakeVector.App.csproj" />
+  <Project Path="SnowflakeVector.Core/SnowflakeVector.Core.csproj" />
+  <Project Path="SnowflakeVector.Infrastructure/SnowflakeVector.Infrastructure.csproj" />
+</Solution>
