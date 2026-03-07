@@ -17,3 +17,23 @@ export async function generateItinerary(payload: GenerateItineraryRequest): Prom
 
   return response.json() as Promise<GenerateItineraryResponse>;
 }
+
+export async function searchLocations(query: string) {
+  const params = new URLSearchParams({ query });
+  const response = await fetch(`${baseUrl}/api/locations?${params.toString()}`);
+
+  if (!response.ok) {
+    return [];
+  }
+
+  const data = (await response.json()) as {
+    suggestions: Array<{
+      displayName: string;
+      lat: number;
+      lon: number;
+      country?: string;
+    }>;
+  };
+
+  return data.suggestions;
+}

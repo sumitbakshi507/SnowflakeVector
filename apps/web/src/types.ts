@@ -5,9 +5,20 @@ export interface GenerateItineraryRequest {
   tentativeDays: number;
 }
 
+export interface LocationSuggestion {
+  displayName: string;
+  lat: number;
+  lon: number;
+  country?: string;
+}
+
 export interface ItineraryItem {
   title: string;
   description?: string;
+  price?: {
+    amount: number;
+    currency: string;
+  };
   sourceType: "api" | "affiliate" | "estimated" | "fallback";
   source: string;
   confidence: "verified" | "estimated" | "fallback";

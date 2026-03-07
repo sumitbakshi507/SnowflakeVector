@@ -1,150 +1,39 @@
-:root {
-  color-scheme: light;
-  font-family: Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+/* Fallback baseline if Tailwind tooling is not active yet in dev. */
 body {
   margin: 0;
-  background: #f4f7fb;
+  font-family: "Segoe UI", "Inter", sans-serif;
+  background: #f1f5f9;
   color: #0f172a;
 }
 
-.container {
-  max-width: 880px;
-  margin: 0 auto;
-  padding: 24px;
+@layer base {
+  body {
+    @apply m-0 min-h-screen bg-slate-100 text-slate-900;
+  }
 }
 
-.card {
-  background: #ffffff;
-  border: 1px solid #dbe3ef;
-  border-radius: 12px;
-  padding: 16px;
-  margin-bottom: 16px;
-}
+@layer components {
+  .card {
+    @apply rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:p-6;
+  }
 
-.grid {
-  display: grid;
-  gap: 12px;
-}
+  .field {
+    @apply grid gap-1.5 text-sm font-medium text-slate-700;
+  }
 
-label {
-  display: grid;
-  gap: 6px;
-  font-size: 14px;
-}
+  .field-input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100;
+  }
 
-input {
-  border: 1px solid #b8c4d6;
-  border-radius: 8px;
-  padding: 8px 10px;
-  font-size: 14px;
-}
+  .result-item {
+    @apply rounded-xl border border-slate-200 bg-slate-50 p-3;
+  }
 
-button {
-  border: none;
-  border-radius: 8px;
-  padding: 10px 14px;
-  font-weight: 600;
-  background: #0b5fff;
-  color: #fff;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: 0.7;
-  cursor: default;
-}
-
-.error {
-  color: #b91c1c;
-}
-
-.warning-list {
-  margin: 0 0 12px;
-  color: #7a4b00;
-}
-
-.result-list {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 12px;
-  display: grid;
-  gap: 8px;
-}
-
-.result-item {
-  border: 1px solid #e3ebf7;
-  border-radius: 10px;
-  padding: 10px;
-  background: #f9fbff;
-}
-
-.result-item-header {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  align-items: center;
-}
-
-.badge-row {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.badge {
-  font-size: 12px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-}
-
-.badge-source {
-  background: #eef5ff;
-  border-color: #b8d0ff;
-}
-
-.badge-confidence {
-  text-transform: capitalize;
-}
-
-.badge-verified {
-  background: #ebfff2;
-  border-color: #86e0a4;
-}
-
-.badge-estimated {
-  background: #fff8e6;
-  border-color: #f5cf6d;
-}
-
-.badge-fallback {
-  background: #fff0f2;
-  border-color: #f0a5b1;
-}
-
-.muted {
-  margin: 4px 0;
-  color: #516178;
-  font-size: 14px;
-}
-
-.item-link {
-  display: inline-block;
-  margin-top: 4px;
-  font-size: 13px;
-}
-
-.day-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 10px;
-}
-
-.day-card {
-  border: 1px solid #d6e4fb;
-  border-radius: 10px;
-  padding: 10px;
-  background: #f4f8ff;
+  .badge {
+    @apply rounded-full border px-2 py-0.5 text-xs font-medium;
+  }
 }
